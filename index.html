@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Nadira Kusuma · Penulis</title>
+<meta name="claude:search" content="Website portofolio satu penulis sekaligus etalase buku, bergaya iOS dengan navbar kaca, bento grid, dan carousel testimoni. Tombol Beli membuka chat WhatsApp dengan pesan otomatis berisi judul buku. Berisi data dummy.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F2F7;--card:#fff;--soft:#F9F9FB;--tx:#000;--tx2:#8E8E93;--blue:#007AFF;--wa:#25D366;--line:rgba(60,60,67,.12);--nav:rgba(242,242,247,.72);--sh:0 2px 16px rgba(0,0,0,.06);
+--sans:"Plus Jakarta Sans",-apple-system,"SF Pro Text",system-ui,sans-serif;--serif:Lora,"New York",Georgia,serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1C1C1E;--soft:#2C2C2E;--tx:#fff;--tx2:#98989D;--blue:#0A84FF;--line:rgba(235,235,245,.14);--nav:rgba(0,0,0,.65);--sh:0 2px 16px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#000;--card:#1C1C1E;--soft:#2C2C2E;--tx:#fff;--tx2:#98989D;--blue:#0A84FF;--line:rgba(235,235,245,.14);--nav:rgba(0,0,0,.65);--sh:0 2px 16px rgba(0,0,0,.5)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html,*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px 320px at 85% 4%,rgba(0,122,255,.24),transparent 70%),radial-gradient(380px 300px at 8% 24%,rgba(175,82,222,.16),transparent 70%),radial-gradient(460px 340px at 70% 62%,rgba(48,176,199,.16),transparent 70%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.serif{font-family:var(--serif)}
+/* navbar */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+nav .brand{font-family:var(--serif);font-weight:600;font-size:18px;white-space:nowrap}
+nav ul{position:relative;display:flex;align-items:center;gap:2px;list-style:none;padding:4px;font-size:14px;font-weight:500;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 4px 18px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.85)}
+nav ul a:not(.pill){position:relative;z-index:1;display:block;padding:7px 14px;border-radius:999px;transition:color .2s}nav ul a:not(.pill):hover,nav ul a.on{color:var(--tx)}
+nav ul a{color:var(--tx2)}nav ul a:hover{color:var(--tx)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:600;font-size:15px;padding:12px 22px;transition:transform .15s,opacity .15s}
+.pill:active{transform:scale(.96)}
+.pill.sm{padding:7px 16px;font-size:14px}
+.pill.blue{background:var(--blue);color:#fff}
+.pill.wa{background:var(--wa);color:#fff}
+.pill.gray{background:var(--soft);color:var(--blue)}
+.pill svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:560px){nav ul li.opt{display:none}nav ul{gap:12px}}
+/* hero */
+.hero{padding:32px 0 8px;display:grid;gap:20px}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:24px}
+.profile{display:flex;gap:18px;align-items:center}
+.avatar{flex:none;width:96px;height:96px;border-radius:24px;background:linear-gradient(145deg,#5AC8FA,#007AFF 60%,#5856D6);display:grid;place-items:center;color:#fff;font:600 36px var(--serif)}
+h1{font:700 clamp(30px,6vw,46px)/1.1 var(--serif);letter-spacing:-.02em}
+.badge{display:inline-block;margin-top:8px;background:var(--soft);color:var(--blue);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
+.bio{margin-top:18px;color:var(--tx2);font-size:17px;max-width:56ch}
+.feat{display:grid;gap:22px;align-items:center}
+.feat h2{font:700 28px/1.15 var(--serif)}
+.feat .meta{color:var(--tx2);font-size:14px;margin:6px 0 10px}
+.feat p.syn{max-width:48ch}
+.price{font-weight:700;font-size:22px;margin:14px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.cover{position:relative;aspect-ratio:2/3;border-radius:6px 12px 12px 6px;padding:18px 16px 16px 22px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;box-shadow:0 18px 32px -12px rgba(0,0,0,.4),0 4px 10px rgba(0,0,0,.15)}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:9px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.12) 60%,transparent)}
+.cover b{font:700 clamp(15px,4vw,22px)/1.15 var(--serif)}
+.cover i{font:italic 500 11px var(--serif);opacity:.85}
+.feat .cover{width:min(230px,60%);margin:0 auto}
+@media(min-width:760px){.hero{grid-template-columns:1fr 1fr;align-items:stretch}.feat{grid-template-columns:200px 1fr}.feat .cover{width:100%}}
+/* sections */
+section{padding:44px 0 4px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.sh h2{font:700 28px var(--serif);letter-spacing:-.01em}
+.sh span{color:var(--tx2);font-size:14px}
+.shelf{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.book{display:flex;flex-direction:column;gap:14px;border-radius:20px;padding:18px}
+.book .top{display:flex;gap:16px}
+.book .cover{width:96px;flex:none;padding:10px 8px 8px 14px}
+.book .cover b{font-size:13px}.book .cover i{font-size:9px}
+.book h3{font:600 19px/1.25 var(--serif)}
+.book .yr{color:var(--tx2);font-size:13px;margin:2px 0 6px}
+.book .syn{color:var(--tx2);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.book .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.book .pr{font-weight:700}
+.book .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.book .btns .pill{padding:11px 8px;font-size:14px}
+/* bento */
+.bento{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+.bento .card{padding:22px;border-radius:24px}
+.bento h4{font-size:13px;color:var(--tx2);font-weight:600;margin-bottom:8px}
+.b-bio{grid-column:1/-1}
+.b-bio p{font-size:17px;max-width:62ch}
+.b-quote{grid-column:1/-1;background:var(--blue);color:#fff}.b-award,.b-event{grid-column:1/-1}
+.b-quote h4{color:rgba(255,255,255,.75)}
+.b-quote q{display:block;font:italic 500 clamp(20px,4vw,28px)/1.35 var(--serif);quotes:"“" "”"}
+.bento ul{list-style:none;padding:0;display:grid;gap:12px;font-size:15px}
+.bento li small{display:block;color:var(--tx2);font-size:13px}
+@media(min-width:760px){.bento{grid-template-columns:repeat(4,1fr)}.b-bio{grid-column:span 2;grid-row:span 2}.b-quote{grid-column:span 2}.b-award,.b-event{grid-column:span 1}}
+/* testimonials */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rev{flex:0 0 min(300px,82%);scroll-snap-align:center;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.rev p{font:500 17px/1.45 var(--serif)}
+.rev .who{display:flex;align-items:center;gap:10px;font-size:14px}
+.rev .who i{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:600 14px var(--sans);font-style:normal;color:var(--blue)}
+.rev .who small{display:block;color:var(--tx2)}
+/* footer */
+footer{margin-top:40px;padding:32px 0 96px;text-align:center;color:var(--tx2);font-size:14px}
+.soc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.soc a{background:var(--card);box-shadow:var(--sh);padding:9px 18px;border-radius:999px;color:var(--tx);font-weight:600;font-size:14px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 22px rgba(37,211,102,.45)}
+.fab svg{width:30px;height:30px;fill:#fff}
+/* bottom sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;z-index:41;width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--card);border-radius:28px 28px 0 0;padding:10px 22px calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,105%);transition:transform .4s cubic-bezier(.32,.72,0,1)}
+.sheet.on{transform:translate(-50%,0)}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet .hd{display:flex;gap:16px;align-items:flex-end}
+.sheet .cover{width:100px;flex:none;padding:10px 8px 8px 14px}
+.sheet .cover b{font-size:13px}.sheet .cover i{font-size:9px}
+.sheet h3{font:700 24px/1.2 var(--serif)}
+.sheet h5{font-size:13px;color:var(--tx2);margin:20px 0 6px;font-weight:600}
+.sheet ol{padding-left:20px;display:grid;gap:3px;font-size:15px}
+.sheet blockquote{font:italic 500 17px/1.55 var(--serif);background:var(--soft);padding:16px;border-radius:16px}
+.sheet .pill{width:100%;margin-top:22px}
+.close{position:absolute;right:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--tx2);font-size:16px}
+.hero>.card:first-child{display:flex;flex-direction:column}
+.stats{margin-top:auto;padding-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{background:var(--soft);border-radius:16px;padding:12px 14px}
+.stats b{display:block;font:700 22px var(--serif)}
+.stats span{font-size:12px;color:var(--tx2)}
+.tl{list-style:none;padding:0;margin:22px 0 0 6px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 16px 18px;font-size:15px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid var(--card)}
+.tl small{display:block;color:var(--tx2);font-size:13px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav ul{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:0 4px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)}:root:not([data-theme="light"]) .lens{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.08));border-color:rgba(255,255,255,.35);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -3px 8px rgba(10,132,255,.22),0 8px 18px rgba(0,0,0,.5)}:root:not([data-theme="light"]) .lens::after{opacity:.35}}
+:root[data-theme="dark"] nav ul{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:0 4px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)}
+:root[data-theme="dark"] .lens{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.08));border-color:rgba(255,255,255,.35);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -3px 8px rgba(10,132,255,.22),0 8px 18px rgba(0,0,0,.5)}:root[data-theme="dark"] .lens::after{opacity:.35}
+/* liquid glass lens */
+nav ul{transition:transform .35s cubic-bezier(.34,1.45,.5,1)}nav ul:active{transform:scale(.98)}
+.lens{position:absolute;z-index:0;left:0;top:0;width:0;height:0;border-radius:999px;pointer-events:none;opacity:0;list-style:none;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.95);-webkit-backdrop-filter:blur(8px) saturate(220%) brightness(1.08);backdrop-filter:blur(8px) saturate(220%) brightness(1.08);box-shadow:inset 0 1.5px 1px #fff,inset 0 -3px 8px rgba(0,122,255,.14),inset 6px 0 10px -6px rgba(255,255,255,.9),inset -6px 0 10px -6px rgba(88,86,214,.22),0 8px 18px rgba(0,0,0,.14);transition:left .5s cubic-bezier(.34,1.45,.5,1),top .5s cubic-bezier(.34,1.45,.5,1),width .5s cubic-bezier(.34,1.45,.5,1),height .5s cubic-bezier(.34,1.45,.5,1),opacity .25s}
+.lens::after{content:"";position:absolute;left:14%;right:14%;top:2px;height:40%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0))}
+.lens.snap{transition:opacity .25s}
+.contact{display:grid;gap:14px}
+.c-main{display:flex;flex-direction:column;gap:14px}
+.c-main h3{font:700 clamp(24px,5vw,32px)/1.15 var(--serif);letter-spacing:-.01em}
+.c-main p{color:var(--tx2);max-width:44ch}
+.c-main .pill{align-self:flex-start}
+.live{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--soft);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--tx2)}
+.live i{width:8px;height:8px;border-radius:50%;background:#34C759;box-shadow:0 0 0 3px rgba(52,199,89,.22)}
+.steps{list-style:none;padding:16px 0 0;margin-top:6px;border-top:1px solid var(--line);display:grid;gap:12px;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;counter-increment:s}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--blue);font:700 13px/26px var(--sans);text-align:center}
+.steps small{display:block;color:var(--tx2);font-size:13px}
+.group{background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden;align-self:stretch;display:flex;flex-direction:column}
+.lrow{flex:1;display:flex;align-items:center;gap:14px;padding:14px 18px;position:relative;transition:background .15s}
+.lrow+.lrow::before{content:"";position:absolute;top:0;left:70px;right:0;height:1px;background:var(--line)}
+.lrow:active{background:var(--soft)}
+.lrow::after{content:"›";color:var(--tx2);font-size:24px;line-height:1;opacity:.6}
+.lrow .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 15px var(--sans)}
+.lrow .ic svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lrow .tx{flex:1;min-width:0}
+.lrow .tx b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.lrow .tx small{color:var(--tx2);font-size:13px}
+@media(min-width:760px){.contact{grid-template-columns:1.1fr 1fr}}
+footer{margin-top:0;padding-top:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top">Nadira Kusuma</a>
+  <ul>
+    <li class="lens" aria-hidden="true"></li>
+    <li class="opt"><a href="#tentang">Tentang</a></li>
+    <li><a href="#karya">Karya Buku</a></li>
+    <li class="opt"><a href="#testimoni">Testimoni</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+</div></nav>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div class="card">
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">NK</div>
+        <div>
+          <h1>Nadira Kusuma</h1>
+          <span class="badge">Penulis 5+ buku terlaris</span>
+        </div>
+      </div>
+      <p class="bio">Saya menulis tentang pulang, kehilangan, dan hal-hal kecil yang diam-diam menyelamatkan kita. Enam buku, satu keyakinan: cerita yang jujur selalu menemukan pembacanya.</p>
+      <div class="stats"><div><b>6</b><span>Buku terbit</span></div><div><b>40rb+</b><span>Eksemplar terjual</span></div><div><b>10</b><span>Tahun menulis</span></div></div>
+    </div>
+    <div class="card feat" id="featured"></div>
+  </div>
+
+  <section id="karya">
+    <div class="sh"><h2>Karya buku</h2><span id="count"></span></div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <section id="tentang">
+    <div class="sh"><h2>Tentang penulis</h2></div>
+    <div class="bento">
+      <div class="card b-bio"><h4>Biografi</h4>
+        <p>Nadira lahir di Bandung dan menulis sejak SMP. Ia lulusan Sastra Indonesia dan pernah bekerja sebagai editor majalah sebelum menerbitkan novel pertamanya pada 2016. Kini ia menulis penuh waktu dan mengajar kelas menulis daring setiap bulan.</p>
+        <ol class="tl"><li>2016<small>Catatan Kecil dari Jendela, buku pertama</small></li><li>2019<small>Sebelum Hujan Reda, novel pertama</small></li><li>2023<small>Penghargaan Buku Fiksi Pilihan Pembaca</small></li><li>2026<small>Pulang Tanpa Alamat, karya terbaru</small></li></ol></div>
+      <div class="card b-quote"><h4>Kutipan favorit</h4>
+        <q>Rumah bukan tempat yang kita tinggali, tapi tempat yang tidak pernah berhenti menunggu.</q></div>
+      <div class="card b-award"><h4>Penghargaan dan liputan</h4>
+        <ul>
+          <li>Buku Fiksi Pilihan Pembaca 2023<small>Anugerah Literasi Nusantara</small></li>
+          <li>Diulas di Kompas dan Tempo<small>Rubrik Buku, 2022</small></li>
+        </ul></div>
+      <div class="card b-event"><h4>Jadwal acara</h4>
+        <ul>
+          <li>Bedah buku Pulang Tanpa Alamat<small>12 Februari 2027 · Bandung</small></li>
+          <li>Kelas menulis daring<small>Setiap Sabtu pertama, 19.00 WIB</small></li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section id="testimoni">
+    <div class="sh"><h2>Kata pembaca</h2></div>
+    <div class="rail">
+      <div class="card rev"><p>“Membaca buku ini seperti ditemani teman lama yang tahu persis apa yang tidak sempat kita ucapkan.”</p><div class="who"><i>RA</i><div>Rani A.<small>Pembaca</small></div></div></div>
+      <div class="card rev"><p>“Prosanya tenang tapi menusuk. Salah satu suara paling jernih di fiksi kontemporer kita.”</p><div class="who"><i>BS</i><div>Budi Santoso<small>Kritikus sastra</small></div></div></div>
+      <div class="card rev"><p>“Saya selesaikan dalam satu malam, lalu membacanya lagi pelan-pelan keesokan harinya.”</p><div class="who"><i>DP</i><div>Dewi P.<small>Pembaca</small></div></div></div>
+      <div class="card rev"><p>“Hangat tanpa menggurui. Cocok dihadiahkan untuk siapa pun yang sedang jauh dari rumah.”</p><div class="who"><i>HM</i><div>Hendra M.<small>Pegiat komunitas baca</small></div></div></div>
+    </div>
+  </section>
+  <section id="kontak">
+    <div class="sh"><h2>Hubungi penulis</h2></div>
+    <div class="contact">
+      <div class="card c-main">
+        <span class="live"><i></i>Membalas dalam 1 jam, 09.00–21.00 WIB</span>
+        <h3>Mau pesan buku atau sekadar menyapa?</h3>
+        <p>Tanya stok, minta buku bertanda tangan, atau undang Nadira ke acara bedah buku komunitasmu.</p>
+        <button class="pill wa" data-chat>Chat via WhatsApp</button>
+        <ol class="steps">
+          <li><span>Pilih buku<small>Lihat daftar di rak karya.</small></span></li>
+          <li><span>Chat lewat WhatsApp<small>Pesan otomatis sudah berisi judul dan harga.</small></span></li>
+          <li><span>Bayar dan tunggu paket<small>Dikirim dalam 1–2 hari kerja.</small></span></li>
+        </ol>
+      </div>
+      <div class="group">
+        <a class="lrow" href="mailto:halo@nadirakusuma.id"><span class="ic" style="background:linear-gradient(160deg,#5AC8FA,#007AFF)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg></span><span class="tx"><b>Email</b><small>halo@nadirakusuma.id</small></span></a>
+        <a class="lrow" href="#" onclick="return false"><span class="ic" style="background:linear-gradient(160deg,#FF9F0A,#FF375F 55%,#BF5AF2)">Ig</span><span class="tx"><b>Instagram</b><small>@nadirakusuma</small></span></a>
+        <a class="lrow" href="#" onclick="return false"><span class="ic" style="background:linear-gradient(160deg,#B08968,#7F5539)">G</span><span class="tx"><b>Goodreads</b><small>Nadira Kusuma</small></span></a>
+        <a class="lrow" href="#" onclick="return false"><span class="ic" style="background:linear-gradient(160deg,#3A3A3C,#000)">Tt</span><span class="tx"><b>TikTok</b><small>@nadira.menulis</small></span></a>
+        <a class="lrow" href="#" onclick="return false"><span class="ic" style="background:linear-gradient(160deg,#3A3A3C,#000)">X</span><span class="tx"><b>X</b><small>@nadirakusuma</small></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>© 2026 Nadira Kusuma. Data pada halaman ini hanya contoh.</p>
+</div></footer>
+
+<a class="fab" id="fab" href="#" aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.300-5.100-4.500-.1-.2-1.200-1.600-1.200-3.100s.8-2.200 1.100-2.500c.3-.3.600-.3.800-.3h.6c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.400-.4.500c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.500Z"/></svg></a>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"></div>
+
+<script>
+// ===== DATA DUMMY — ganti sesuai kebutuhan =====
+var WA_NUMBER = "6281234567890";
+var AUTHOR = "Nadira Kusuma";
+var BOOKS = [
+ {id:1,t:"Pulang Tanpa Alamat",y:2026,p:89000,c:["#0A84FF","#5E5CE6"],s:"Seorang perantau kembali ke kota kecilnya dan menemukan rumah masa kecilnya sudah dihuni orang lain. Novel tentang mencari tempat untuk kembali.",toc:["Surat yang Terlambat","Stasiun Terakhir","Rumah dengan Pagar Biru","Hujan di Bulan Desember","Pintu yang Dibiarkan Terbuka"],ex:"Ia berdiri lama di depan pagar itu, menghitung berapa kali ia pernah berjanji akan pulang, dan berapa kali ia memilih tidak."},
+ {id:2,t:"Teh Hangat untuk Hari yang Panjang",y:2024,p:75000,c:["#FF9F0A","#FF375F"],s:"Kumpulan esai pendek tentang rutinitas, kelelahan, dan cara kecil untuk bertahan di hari-hari yang berat.",toc:["Pagi yang Tergesa","Antrean","Makan Siang Sendirian","Pulang Naik Angkot"],ex:"Tidak semua hari perlu dimenangkan. Sebagian cukup dilewati dengan secangkir teh yang masih hangat."},
+ {id:3,t:"Lampu di Ujung Dermaga",y:2023,p:92000,c:["#30B0C7","#0A84FF"],s:"Novel tentang tiga bersaudara yang mewarisi mercusuar tua dan rahasia yang disimpan ibu mereka selama tiga puluh tahun.",toc:["Warisan","Kunci Tembaga","Surat-surat Ibu","Badai Pertama","Cahaya"],ex:"Mercusuar itu tidak pernah dirancang untuk dilihat. Ia dibangun supaya orang lain tidak tersesat."},
+ {id:4,t:"Nama-nama yang Tertinggal",y:2021,p:68000,c:["#34C759","#248A3D"],s:"Antologi cerpen tentang orang-orang yang hanya muncul sekilas dalam hidup kita, tetapi meninggalkan bekas yang lama.",toc:["Penjaga Toko Kelontong","Kakak Kelas","Penumpang 14B","Tetangga Lantai Tiga"],ex:"Kita jarang tahu siapa yang sedang mengingat kita. Itu mungkin hal paling indah sekaligus paling sunyi."},
+ {id:5,t:"Sebelum Hujan Reda",y:2019,p:79000,c:["#8E8E93","#3A3A3C"],s:"Novel pertama yang melejitkan namanya: kisah dua sahabat yang berpisah karena satu kesalahpahaman kecil.",toc:["Payung Merah","Surat Tanpa Perangko","Kota yang Sama","Reda"],ex:"Mereka sama-sama menunggu telepon yang tidak pernah datang, karena masing-masing mengira giliran menelepon ada pada yang lain."},
+ {id:6,t:"Catatan Kecil dari Jendela",y:2016,p:59000,c:["#BF5AF2","#FF375F"],s:"Buku pertama Nadira: catatan harian yang ditulis dari jendela kamar kos selama dua tahun.",toc:["Jendela","Tukang Roti","Lampu Jalan","Lantai Dua"],ex:"Dari jendela ini aku belajar bahwa dunia terus berjalan, bahkan ketika aku sedang diam."}
+];
+var rp = function(n){return "Rp"+n.toLocaleString("id-ID")};
+function waLink(b){
+  var msg = "Halo, saya tertarik memesan buku '"+b.t+"' karya "+AUTHOR+" seharga "+rp(b.p)+". Apakah stoknya masih tersedia?";
+  return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg);
+}
+function buy(id){var b=BOOKS.find(function(x){return x.id===id});window.open(waLink(b),"_blank","noopener")}
+function cover(b){return '<div class="cover" style="background:linear-gradient(160deg,'+b.c[0]+','+b.c[1]+')"><i>'+AUTHOR+'</i><b>'+b.t+'</b></div>'}
+var WAI='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm5.800 14.200c-.2.700-1.400 1.300-2 1.400-.5.100-1.200.100-1.900-.1-.4-.1-1-.3-1.700-.6-3-1.300-4.900-4.300-5.100-4.500-.1-.2-1.200-1.600-1.200-3.100s.8-2.200 1.100-2.500c.3-.3.600-.3.800-.3h.6c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.400-.4.500c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.500Z"/></svg>';
+
+// featured
+var f = BOOKS[0];
+document.getElementById("featured").innerHTML = cover(f)+
+ '<div><h2>'+f.t+'</h2><div class="meta">Buku terbaru · '+f.y+'</div><p class="syn">'+f.s+'</p><div class="price">'+rp(f.p)+'</div>'+
+ '<div class="actions"><button class="pill wa" data-buy="'+f.id+'">'+WAI+'Pesan via WhatsApp</button><button class="pill gray" data-open="'+f.id+'">Baca cuplikan</button></div></div>';
+
+// shelf
+document.getElementById("count").textContent = BOOKS.length+" buku";
+document.getElementById("shelf").innerHTML = BOOKS.map(function(b){return '<article class="card book"><div class="top">'+cover(b)+
+ '<div><h3>'+b.t+'</h3><div class="yr">Terbit '+b.y+'</div><p class="syn">'+b.s+'</p></div></div>'+
+ '<div class="row"><span class="pr">'+rp(b.p)+'</span></div>'+
+ '<div class="btns"><button class="pill gray" data-open="'+b.id+'">Baca sinopsis</button><button class="pill wa" data-buy="'+b.id+'">Beli via WA</button></div></article>'}).join("");
+
+// sheet
+var sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),lastFocus=null;
+function openSheet(id){
+  var b=BOOKS.find(function(x){return x.id===id});lastFocus=document.activeElement;
+  sheet.innerHTML='<button class="close" aria-label="Tutup" id="x">✕</button><div class="grab"></div>'+
+   '<div class="hd">'+cover(b)+'<div><h3 id="sh-title">'+b.t+'</h3><div class="yr" style="color:var(--tx2);font-size:14px">Terbit '+b.y+' · '+rp(b.p)+'</div></div></div>'+
+   '<h5>Sinopsis</h5><p>'+b.s+'</p>'+
+   '<h5>Daftar isi</h5><ol>'+b.toc.map(function(i){return '<li>'+i+'</li>'}).join("")+'</ol>'+
+   '<h5>Cuplikan bab pertama</h5><blockquote>“'+b.ex+'”</blockquote>'+
+   '<button class="pill wa" data-buy="'+b.id+'">'+WAI+'Beli via WhatsApp</button>';
+  scrim.classList.add("on");sheet.classList.add("on");document.body.style.overflow="hidden";
+  document.getElementById("x").focus();
+}
+function closeSheet(){scrim.classList.remove("on");sheet.classList.remove("on");document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
+scrim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+document.addEventListener("click",function(e){
+  var o=e.target.closest("[data-open]"),b=e.target.closest("[data-buy]"),x=e.target.closest("#x");
+  if(o)openSheet(+o.dataset.open);else if(b)buy(+b.dataset.buy);else if(x)closeSheet();
+});
+// FAB: pesan umum
+document.getElementById("fab").addEventListener("click",function(e){
+  e.preventDefault();
+  window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Halo "+AUTHOR+", saya ingin bertanya tentang buku-bukunya."),"_blank","noopener");
+});
+(function(){
+ var ul=document.querySelector("nav ul"),lens=ul.querySelector(".lens"),
+  links=[].slice.call(ul.querySelectorAll("a:not(.pill)")),
+  calm=matchMedia("(prefers-reduced-motion:reduce)").matches,
+  active=null,cur=null,hover=false;
+ function place(a){
+  var r=a.getBoundingClientRect(),u=ul.getBoundingClientRect();
+  lens.style.left=(r.left-u.left-ul.clientLeft)+"px";
+  lens.style.top=(r.top-u.top-ul.clientTop)+"px";
+  lens.style.width=r.width+"px";lens.style.height=r.height+"px";
+ }
+ function go(a,instant){
+  if(!a){lens.style.opacity=0;cur=null;return}
+  if(a===cur&&!instant)return;
+  if(!cur||instant){lens.classList.add("snap");place(a);void lens.offsetWidth;lens.classList.remove("snap")}
+  else{
+   place(a);
+   if(!calm)lens.animate([{transform:"scale(1,1)"},{transform:"scale(1.14,.82)",offset:.35},{transform:"scale(.97,1.05)",offset:.7},{transform:"scale(1,1)"}],{duration:520,easing:"ease-out"});
+  }
+  lens.style.opacity=1;cur=a;
+ }
+ function spy(){
+  var y=120,best=null;
+  ["tentang","karya","testimoni","kontak"].forEach(function(id){
+   var s=document.getElementById(id);
+   if(s){var r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)best=id}
+  });
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)best="kontak";
+  var a=best?links.filter(function(l){return l.getAttribute("href")==="#"+best})[0]||null:null;
+  if(a!==active){
+   active=a;
+   links.forEach(function(l){l.classList.toggle("on",l===a)});
+   if(!hover)go(a);
+  }
+ }
+ var t;
+ addEventListener("scroll",function(){cancelAnimationFrame(t);t=requestAnimationFrame(spy)},{passive:true});
+ links.forEach(function(l){
+  l.addEventListener("pointerenter",function(){hover=true;go(l)});
+  l.addEventListener("focus",function(){hover=true;go(l)});
+  l.addEventListener("blur",function(){hover=false;go(active)});
+ });
+ ul.addEventListener("pointerleave",function(){hover=false;go(active)});
+ addEventListener("resize",function(){if(cur)go(cur,true)});
+ if(document.fonts)document.fonts.ready.then(function(){if(cur)go(cur,true)});
+ spy();
+})();
+document.querySelectorAll("[data-chat]").forEach(function(el){
+  el.addEventListener("click",function(){
+    window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Halo "+AUTHOR+", saya ingin bertanya tentang buku-bukunya."),"_blank","noopener");
+  });
+});
+</script>
+</body>
+</html>
